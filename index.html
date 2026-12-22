@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Nova — zamonaviy onlayn do‘kon">
+  <title>Nova Store — Onlayn do‘kon</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
+</head>
+<body>
+  <div class="announcement">Yangi kolleksiya — sevimli mahsulotlaringizni kashf eting <span>✦</span> Yetkazib berish qulay va tez</div>
+  <header class="header">
+    <a class="brand" href="#home" aria-label="Nova bosh sahifa"><span class="brand-mark">N</span> nova<span class="brand-dot">.</span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Menyuni ochish">☰</button>
+    <nav class="nav" id="mainNav">
+      <a href="#home" data-nav="home">Bosh sahifa</a>
+      <a href="#products" data-nav="products">Mahsulotlar</a>
+      <a href="#contact" data-nav="contact">Aloqa</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn" data-go="wishlist" aria-label="Sevimlilar">♡<span class="count" id="wishCount">0</span></button>
+      <button class="icon-btn" data-go="cart" aria-label="Savat">▢<span class="count" id="cartCount">0</span></button>
+      <button class="admin-link" data-go="admin">Admin panel ↗</button>
+    </div>
+  </header>
+
+  <main id="app">
+    <section class="page active" id="homePage">
+      <div class="hero">
+        <div class="hero-copy" data-aos="fade-up">
+          <span class="eyebrow"><i></i> YANGI MAVSUM • 2026</span>
+          <h1>Har kuningizga<br><em>yangi kayfiyat.</em></h1>
+          <p>Did bilan tanlangan mahsulotlar, yoqimli narxlar va qulay xarid tajribasi — barchasi bir joyda.</p>
+          <div class="hero-buttons"><a class="btn btn-dark" href="#products">Xaridni boshlash <span>↗</span></a><a class="text-link" href="#products">Kolleksiyani ko‘rish <span>→</span></a></div>
+          <div class="hero-stats"><div><b>1 200+</b><small>Mamnun mijozlar</small></div><div><b>250+</b><small>Tanlangan mahsulot</small></div><div><b>4.9/5</b><small>Mijozlar bahosi</small></div></div>
+        </div>
+        <div class="hero-art" data-aos="zoom-in" data-aos-delay="150">
+          <div class="art-orbit"></div><div class="art-card art-back">✦<small>NEW<br>DROP</small></div>
+          <div class="art-card art-front"><div class="art-label">NOVA<br>COLLECTION</div><div class="art-sphere"></div><div class="art-bottom">SIMPLE. MODERN. YOU.</div></div>
+          <div class="floating-note">✧ O‘zingizga<br>munosib tanlov</div>
+        </div>
+      </div>
+      <section class="section category-section">
+        <div class="section-head"><div><span class="eyebrow">BIZNING TANLOV</span><h2>Kategoriyalar</h2></div><a class="text-link" href="#products">Barchasi <span>→</span></a></div>
+        <div class="category-grid">
+          <button class="category-card cat-one" data-category="electronics"><span>01 / TEXNOLOGIYA</span><b>Elektronika</b><i>↗</i></button>
+          <button class="category-card cat-two" data-category="fashion"><span>02 / USLUB</span><b>Moda</b><i>↗</i></button>
+          <button class="category-card cat-three" data-category="home"><span>03 / QULAYLIK</span><b>Uy uchun</b><i>↗</i></button>
+        </div>
+      </section>
+      <section class="section featured-section">
+        <div class="section-head"><div><span class="eyebrow">SIZ UCHUN SARALANDI</span><h2>Ommabop mahsulotlar</h2></div><a class="text-link" href="#products">Hammasini ko‘rish <span>→</span></a></div>
+        <div class="product-grid" id="homeProducts"></div>
+      </section>
+      <section class="newsletter"><div><span class="eyebrow">NOVA CLUB</span><h2>Yangiliklardan<br>xabardor bo‘ling.</h2><p>Yangi mahsulotlar va maxsus takliflarni birinchilardan bo‘lib biling.</p></div><form id="newsletterForm"><input type="email" placeholder="Email manzilingiz" required><button class="btn btn-dark">Obuna bo‘lish ↗</button></form></section>
+    </section>
+
+    <section class="page" id="productsPage">
+      <div class="page-banner"><span class="eyebrow">NOVA CATALOG</span><h1>Barcha <em>mahsulotlar.</em></h1><p>O‘zingizga mos mahsulotni toping.</p></div>
+      <div class="catalog-toolbar"><div class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Mahsulot nomini qidiring..."></div><select id="sortSelect" aria-label="Saralash"><option value="default">Saralash: Standart</option><option value="low">Narx: arzonidan</option><option value="high">Narx: qimmatidan</option><option value="name">Nomi bo‘yicha</option></select></div>
+      <div class="catalog-layout"><aside class="filters"><h3>Kategoriyalar</h3><button class="filter-btn active" data-filter="all">Barchasi</button><button class="filter-btn" data-filter="electronics">Elektronika</button><button class="filter-btn" data-filter="fashion">Moda</button><button class="filter-btn" data-filter="home">Uy uchun</button><button class="filter-btn" data-filter="beauty">Go‘zallik</button><div class="filter-note">✦ <span>Har bir tanlov — sizga yaqinroq uslub.</span></div></aside><div class="catalog-content"><div class="results-line"><span id="resultCount">Mahsulotlar yuklanmoqda...</span><span>Yangi tanlovlar, har kuni</span></div><div class="product-grid" id="allProducts"></div><div class="empty-state hidden" id="emptyState">Bu qidiruv bo‘yicha mahsulot topilmadi.</div></div></div>
+    </section>
+
+    <section class="page" id="detailsPage"><div class="detail-wrap" id="detailContent"></div></section>
+    <section class="page" id="cartPage"><div class="page-banner compact"><span class="eyebrow">SIZNING TANLOVINGIZ</span><h1>Xarid <em>savati.</em></h1></div><div class="cart-layout"><div id="cartItems"></div><aside class="summary-card" id="cartSummary"></aside></div></section>
+    <section class="page" id="wishlistPage"><div class="page-banner compact"><span class="eyebrow">SAQLANGANLAR</span><h1>Sevimli <em>mahsulotlar.</em></h1></div><div class="product-grid wishlist-grid" id="wishlistItems"></div></section>
+    <section class="page" id="contactPage"><div class="page-banner"><span class="eyebrow">BIZ BILAN BOG‘LANING</span><h1>Sizni <em>tinglaymiz.</em></h1><p>Savol yoki taklifingiz bormi? Bizga yozing.</p></div><div class="contact-layout"><div class="contact-info"><h2>Har bir xabar<br>biz uchun muhim.</h2><p>Jamoamiz sizga yordam berishdan mamnun.</p><div class="contact-detail">✉ <span>hello@novastore.uz</span></div><div class="contact-detail">⌖ <span>Toshkent, O‘zbekiston</span></div></div><form class="contact-form" id="contactForm"><label>Ismingiz<input required placeholder="Ismingiz"></label><label>Email<input type="email" required placeholder="email@example.com"></label><label>Xabaringiz<textarea rows="5" required placeholder="Xabaringizni yozing..."></textarea></label><button class="btn btn-dark">Xabar yuborish ↗</button></form></div></section>
+
+    <section class="page" id="adminPage">
+      <div class="admin-shell">
+        <div class="admin-top"><div><span class="eyebrow">NOVA • MANAGEMENT</span><h1>Admin <em>panel.</em></h1></div><span class="admin-status"><i></i> Boshqaruv rejimi</span></div>
+        <div class="login-card" id="loginCard"><div class="login-icon">N</div><h2>Admin panelga kirish</h2><p>Davom etish uchun login ma’lumotlarini kiriting.</p><form id="loginForm"><label>Username<input id="adminUser" autocomplete="username" required placeholder="Username"></label><label>Password<input id="adminPass" type="password" autocomplete="current-password" required placeholder="Password"></label><p class="login-error" id="loginError"></p><button class="btn btn-dark full">Kirish ↗</button></form><small class="security-note">Demo loyiha: frontend ichidagi login haqiqiy server autentifikatsiyasi o‘rnini bosmaydi.</small></div>
+        <div class="admin-dashboard hidden" id="adminDashboard">
+          <div class="admin-welcome"><div><span class="eyebrow">XUSH KELIBSIZ</span><h2>Mahsulotlarni boshqaring.</h2><p>Mahsulot qo‘shing, tahrirlang yoki o‘chiring.</p></div><button class="btn btn-outline" id="logoutBtn">Chiqish ↗</button></div>
+          <div class="admin-metrics"><div><small>Jami mahsulotlar</small><b id="adminTotal">0</b></div><div><small>API manbasi</small><b>MockAPI</b></div><div><small>Holat</small><b class="online">Ulangan</b></div></div>
+          <div class="admin-workspace"><form class="admin-form" id="productForm"><div class="form-heading"><h3 id="formTitle">Yangi mahsulot</h3><span>PRODUCT EDITOR</span></div><input type="hidden" id="editId"><label>Mahsulot nomi<input id="pTitle" required placeholder="Masalan: Wireless Headphones"></label><div class="form-two"><label>Narxi (UZS)<input id="pPrice" type="number" min="0" required placeholder="250000"></label><label>Kategoriya<select id="pCategory"><option value="electronics">Elektronika</option><option value="fashion">Moda</option><option value="home">Uy uchun</option><option value="beauty">Go‘zallik</option></select></label></div><label>Rasm URL<input id="pImage" type="url" placeholder="https://..."></label><label>Tavsif<textarea id="pDescription" rows="4" placeholder="Mahsulot haqida qisqacha..."></textarea></label><div class="form-actions"><button class="btn btn-dark" id="saveProductBtn">Saqlash ↗</button><button class="btn btn-light hidden" type="button" id="cancelEditBtn">Bekor qilish</button></div><p class="api-message" id="apiMessage"></p></form><div class="admin-list"><div class="list-heading"><h3>Mahsulotlar ro‘yxati</h3><button class="refresh-btn" id="refreshAdmin">↻ Yangilash</button></div><div id="adminProducts"></div></div></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer"><a class="brand footer-brand" href="#home"><span class="brand-mark">N</span> nova<span class="brand-dot">.</span></a><p>Yaxshi tanlovlar, yaxshi kayfiyat.</p><div>© 2026 Nova Store. Barcha huquqlar himoyalangan.</div></footer>
+  <div class="toast" id="toast"></div>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
